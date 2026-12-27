@@ -187,10 +187,16 @@
         </div>
       </div>
 
-      <div class="modal-section">
+            <div class="modal-section">
         <label class="section-label" for="modalMemo">備考</label>
         <input type="text" id="modalMemo" class="memo-input" placeholder="メモがあれば入力">
+        <div class="memo-presets">
+          <button type="button" class="memo-preset-btn" data-memo="早出">早出</button>
+          <button type="button" class="memo-preset-btn" data-memo="早出あり">早出あり</button>
+          <button type="button" class="memo-preset-btn clear-btn" data-memo="">クリア</button>
+        </div>
       </div>
+
 
       <div class="modal-footer">
         <button id="modalSave" class="btn btn-primary btn-full">決定</button>
