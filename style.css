@@ -144,9 +144,10 @@ body {
 .memo-input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.92rem; }
 
 /* A4縦 印刷 */
+
 /* A4縦 印刷（1ページにピタッと収める設定） */
 @media print {
-  @page { size: A4 portrait; margin: 6mm 8mm; }
+  @page { size: A4 portrait; margin: 5mm 8mm; }
   body { background: #fff; }
   .no-print, .month-nav button { display: none !important; }
   .app-container { max-width: 100%; padding: 0; }
@@ -158,22 +159,26 @@ body {
   .print-meta { margin-top: 2px; font-size: 0.78rem; }
   .print-meta input, .meta-input { border: none; color: #000; background: none; padding: 0; width: auto; font-size: 0.78rem; }
 
-  /* 入力ビュー印刷用 */
-  .summary-grid { gap: 4px; margin-bottom: 6px; }
-  .summary-card { padding: 3px; border: 1px solid #94a3b8; }
-  .summary-card .value { font-size: 1rem; }
-  .shift-table { font-size: 0.72rem; }
-  .shift-table th, .shift-table td { padding: 2.5px 4px; border: 1px solid #cbd5e1; }
-  .badge { min-width: 52px; padding: 1px 4px; font-size: 0.7rem; }
+  /* サマリーカードを横1列（6列）にして高さを半分に */
+  .summary-grid { grid-template-columns: repeat(6, 1fr); gap: 4px; margin-bottom: 6px; }
+  .summary-card { padding: 3px 2px; border: 1px solid #94a3b8; }
+  .summary-card .label { font-size: 0.65rem; }
+  .summary-card .value { font-size: 0.95rem; }
+  .summary-card .unit, .summary-card .sub-value { font-size: 0.62rem; }
 
-  /* 提出用・集計ページを1枚に収める */
+  /* テーブルを31日分ピタッと1枚に */
+  .shift-table { font-size: 0.72rem; line-height: 1.15; }
+  .shift-table th, .shift-table td { padding: 2.2px 4px; border: 1px solid #cbd5e1; }
+  .badge { min-width: 48px; padding: 1px 4px; font-size: 0.68rem; }
+
+  /* 提出用・集計ページも1枚に */
   .report-card { border: none; padding: 0; }
-  .report-header h2 { font-size: 1.05rem; padding-bottom: 4px; margin-bottom: 6px; }
-  .report-meta-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 5px 8px; margin-bottom: 6px; font-size: 0.76rem; }
+  .report-header h2 { font-size: 1rem; padding-bottom: 3px; margin-bottom: 5px; }
+  .report-meta-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px 8px; margin-bottom: 5px; font-size: 0.74rem; }
   .meta-label { width: auto; margin-right: 4px; }
-  .report-subtitle { font-size: 0.8rem; margin: 6px 0 3px; }
-  .report-summary-table, .report-detail-table { font-size: 0.72rem; line-height: 1.25; }
-  .report-summary-table th, .report-summary-table td { padding: 3px 2px; }
-  .report-detail-table th, .report-detail-table td { padding: 2.2px 4px; }
+  .report-subtitle { font-size: 0.78rem; margin: 4px 0 2px; }
+  .report-summary-table, .report-detail-table { font-size: 0.7rem; line-height: 1.15; }
+  .report-summary-table th, .report-summary-table td { padding: 2.5px 2px; }
+  .report-detail-table th, .report-detail-table td { padding: 2px 4px; }
 }
 
