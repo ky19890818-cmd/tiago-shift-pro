@@ -1,5 +1,5 @@
-const CACHE_NAME = "tiago-shift-pro-v4";
-const ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./manifest.json", "./1798379433912.gif"];
+const CACHE_NAME = "tiago-shift-pro-v5";
+const ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./manifest.json", "./1798386903227.jpg"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
