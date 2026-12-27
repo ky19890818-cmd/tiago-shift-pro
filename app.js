@@ -276,3 +276,23 @@ window.addEventListener("load", () => {
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 render();
+// 備考ワンタップボタンの処理
+document.querySelectorAll('.memo-preset-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const memoInput = document.getElementById('modalMemo');
+    if (!memoInput) return;
+
+    const text = btn.dataset.memo;
+    if (text === '') {
+      // クリアボタン
+      memoInput.value = '';
+    } else {
+      const current = memoInput.value.trim();
+      if (!current) {
+        memoInput.value = text;
+      } else if (!current.includes(text)) {
+        memoInput.value = `${current} ${text}`;
+      }
+    }
+  });
+});
