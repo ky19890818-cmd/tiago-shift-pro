@@ -181,4 +181,29 @@ body {
   .report-summary-table th, .report-summary-table td { padding: 2.5px 2px; }
   .report-detail-table th, .report-detail-table td { padding: 2px 4px; }
 }
+/* 備考ワンタップボタン */
+.memo-presets {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.memo-preset-btn {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #1e3a8a;
+  background-color: #e0e7ff;
+  border: 1px solid #a5b4fc;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.memo-preset-btn:active {
+  background-color: #c7d2fe;
+}
+.memo-preset-btn.clear-btn {
+  color: #475569;
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
 
