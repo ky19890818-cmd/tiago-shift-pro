@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>TIAGO SHIFT MANAGER PRO</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e3a8a">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 起動時スプラッシュ画面 -->
+  <div id="splashScreen" class="splash-screen no-print">
+    <img src="1798379433912.gif" alt="TIAGO SHIFT MANAGER PRO" class="splash-gif">
+    <p class="splash-text">Loading...</p>
+  </div>
+
+  <div class="app-container">
+    <!-- ヘッダー -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <img src="1798379433912.gif" alt="logo" class="header-logo">
+          <h1>TIAGO SHIFT MANAGER PRO</h1>
+        </div>
+        <div class="month-nav">
+          <button id="prevMonth" aria-label="前月">◀</button>
+          <span id="currentMonthLabel">2027年1月</span>
+          <button id="nextMonth" aria-label="翌月">▶</button>
+        </div>
+      </div>
+      <div class="print-meta">
+        <div>対象月: <span id="printMonthLabel"></span></div>
+        <div>氏名: <input type="text" id="userNameInput" placeholder="氏名を入力（印刷用）" value="YAGUI TIAGO SATOSHI"></div>
+      </div>
+    </header>
+
+    <!-- タブ切り替え -->
+    <nav class="tab-nav no-print">
+      <button type="button" class="tab-btn active" data-tab="input">シフト入力</button>
+      <button type="button" class="tab-btn" data-tab="report">提出用・集計</button>
+    </nav>
+
+    <!-- 入力ビュー -->
+    <div id="inputView">
+      <section class="summary-grid">
+        <div class="summary-card shift-day">
+          <span class="label">日勤</span>
+          <span class="value" id="countDay">0</span><span class="unit">日</span>
+        </div>
+        <div class="summary-card shift-night">
+          <span class="label">夜勤</span>
+          <span class="value" id="countNight">0</span><span class="unit">日</span>
+        </div>
+        <div class="summary-card shift-off">
+          <span class="label">休日</span>
+          <span class="value" id="countOff">0</span><span class="unit">日</span>
+        </div>
+        <div class="summary-card shift-comp">
+          <span class="label">振替休日</span>
+          <span class="value" id="countComp">0</span><span class="unit">日</span>
+        </div>
+        <div class="summary-card shift-paid">
+          <span class="label">有給</span>
+          <span class="value" id="countPaid">0</span><span class="unit">日</span>
+        </div>
+        <div class="summary-card summary-ot">
+          <span class="label">残業（予定）計</span>
+          <span class="value" id="totalOt">0:00</span>
+          <span class="sub-value" id="totalOtDecimal">(0.00h)</span>
+        </div>
+      </section>
+
+      <main class="table-wrapper">
+        <table class="shift-table">
+          <thead>
+            <tr>
+              <th class="col-date">日付</th>
+              <th class="col-shift">勤務区分</th>
+              <th class="col-ot">残業（予定）</th>
+              <th class="col-memo">備考</th>
+            </tr>
+          </thead>
+          <tbody id="shiftTableBody"></tbody>
+        </table>
+      </main>
+    </div>
+
+    <!-- 提出用・集計ページ -->
+    <section id="reportView" class="report-view hidden">
+      <div class="report-card">
+        <div class="report-header">
+          <h2 id="reportTitle">2027年1月 勤務シフト集計表</h2>
+          <div class="report-meta-grid">
+            <div><span class="meta-label">氏名</span><span id="reportUserName"></span></div>
+            <div><span class="meta-label">派遣会社</span><input type="text" id="agencyNameInput" class="meta-input" placeholder="派遣会社名を入力"></div>
+            <div><span class="meta-label">提出日</span><span id="reportSubmitDate"></span></div>
+          </div>
+        </div>
+
+        <h3 class="report-subtitle">月間集計</h3>
+        <table class="report-summary-table">
+          <thead>
+            <tr>
+              <th>日勤</th>
+              <th>夜勤</th>
+              <th>出勤計</th>
+              <th>休日</th>
+              <th>振替休日</th>
+              <th>有給</th>
+              <th>残業(予定)計</th>
+            </tr>
+          </thead>
+          <tbody id="reportSummaryBody"></tbody>
+        </table>
+
+        <h3 class="report-subtitle">日別明細</h3>
+        <table class="report-detail-table">
+          <thead>
+            <tr>
+              <th>日付</th>
+              <th>区分</th>
+              <th>残業(予定)</th>
+              <th>備考</th>
+            </tr>
+          </thead>
+          <tbody id="reportDetailBody"></tbody>
+        </table>
+
+        <div class="report-actions no-print">
+          <button type="button" id="btnCopySummary" class="btn btn-secondary">LINE・メール用にコピー</button>
+          <button type="button" id="btnPrintReport" class="btn btn-primary">A4印刷 / PDF保存</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- アクションバー -->
+    <footer class="action-bar no-print">
+      <button id="btnPrint" class="btn btn-primary">A4印刷 / PDF</button>
+      <button id="btnCsv" class="btn btn-secondary">CSV出力</button>
+      <button id="btnBackup" class="btn btn-outline">保存</button>
+      <label class="btn btn-outline file-label">
+        復元
+        <input type="file" id="inputRestore" accept=".json" hidden>
+      </label>
+      <button id="btnResetMonth" class="btn btn-danger">月クリア</button>
+    </footer>
+  </div>
+
+  <!-- 編集モーダル -->
+  <div id="editModal" class="modal-overlay hidden no-print">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalDateTitle">2027年1月1日 (金)</h2>
+        <button id="modalClose" class="close-btn">&times;</button>
+      </div>
+
+      <div class="modal-section">
+        <label class="section-label">勤務区分</label>
+        <div class="shift-btn-group">
+          <button type="button" class="shift-select-btn" data-type="日勤">日勤</button>
+          <button type="button" class="shift-select-btn" data-type="夜勤">夜勤</button>
+          <button type="button" class="shift-select-btn" data-type="休日">休日</button>
+          <button type="button" class="shift-select-btn" data-type="振替休日">振替休日</button>
+          <button type="button" class="shift-select-btn" data-type="有給">有給</button>
+          <button type="button" class="shift-select-btn" data-type="">未入力</button>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <label class="section-label">残業時間（予定）※15分単位</label>
+        <div class="ot-stepper">
+          <button type="button" id="otMinus" class="step-btn">－15分</button>
+          <div class="ot-display">
+            <span id="modalOtDisplay">0:00</span>
+            <small id="modalOtDecimal">(0.00h)</small>
+          </div>
+          <button type="button" id="otPlus" class="step-btn">＋15分</button>
+        </div>
+        <div class="ot-presets">
+          <button type="button" class="preset-btn" data-min="0">0:00</button>
+          <button type="button" class="preset-btn" data-min="30">0:30</button>
+          <button type="button" class="preset-btn" data-min="60">1:00</button>
+          <button type="button" class="preset-btn" data-min="90">1:30</button>
+          <button type="button" class="preset-btn" data-min="120">2:00</button>
+          <button type="button" class="preset-btn" data-min="180">3:00</button>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <label class="section-label" for="modalMemo">備考</label>
+        <input type="text" id="modalMemo" class="memo-input" placeholder="メモがあれば入力">
+      </div>
+
+      <div class="modal-footer">
+        <button id="modalSave" class="btn btn-primary btn-full">決定</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
